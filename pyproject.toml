@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catch-bench"
+version = "0.1.0"
+description = "Evaluate committed context policies on paired long-horizon trajectories"
+requires-python = ">=3.10"
+authors = [{name = "Jinhao Chen"}, {name = "Xinyu Li"}, {name = "Qinyi Jiang"}, {name = "Tianyu Wo"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["tiktoken>=0.7,<1"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+bm25 = ["rank-bm25==0.2.2"]
+acon = ["jinja2>=3.1,<4"]
+
+[project.scripts]
+catch-bench = "catch_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

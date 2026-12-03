@@ -1,0 +1,2 @@
+{"case_id": "toy-4a2b", "pair_id": "toy-pair", "cluster_id": "toy-desk", "family": "shipping_demo", "horizon_tokens": 0, "evidence_set_arity": 2, "variant_id": "variant_1", "expected_state": {"seal": "open", "permit": "valid"}, "expected_action": "STEP-01"}
+{"case_id": "toy-a802", "pair_id": "toy-pair", "cluster_id": "toy-desk", "family": "shipping_demo", "horizon_tokens": 0, "evidence_set_arity": 2, "variant_id": "variant_2", "expected_state": {"seal": "sealed", "permit": "valid"}, "expected_action": "STEP-02"}

@@ -1,0 +1,3 @@
+include ADAPTERS.md CITATION.cff
+recursive-include examples *.py *.jsonl
+recursive-include results *.md *.csv *.jsonl

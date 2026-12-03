@@ -1,0 +1,29 @@
+split,policy,label,envelope,pairs,states_correct,pairs_correct,pcs,pcs_low,pcs_high,abstention_rate,pairs_correct_32k,pairs_correct_64k,pairs_correct_128k
+source_native,sliding_window_16k,Sliding window 16K,pre_probe_active_context,160,0,0,0.0,0.0,0.0,1.0,0,0,0
+source_native,terra_rolling_summary,Rolling summary,pre_probe_active_context,160,65,42,0.2625,0.1910828025477707,0.3374233128834356,0.5875,23,18,1
+source_native,terra_mission_aware_summary,Mission-aware summary,pre_probe_active_context,160,51,34,0.2125,0.12738853503184713,0.30246913580246915,0.66875,16,13,5
+source_native,acon_terra_rolling,ACON rolling compression,pre_probe_active_context,160,25,2,0.0125,0.0,0.03164556962025317,0.921875,1,1,0
+source_native,rank_bm25_okapi,BM25,post_probe_external_retrieval,160,159,158,0.9875,0.9685534591194969,1.0,0.00625,51,53,54
+source_native,query_independent_structured_causal_state,Structured causal state,pre_probe_active_context,160,49,26,0.1625,0.10759493670886076,0.22085889570552147,0.609375,16,9,1
+source_native,lexical_single_shot,Lexical retrieval,post_probe_external_retrieval,160,150,149,0.93125,0.8757763975155279,0.975,0.046875,51,50,48
+source_native,terra_single_shot_retrieval,Terra single-query retrieval,post_probe_external_retrieval,160,156,155,0.96875,0.937888198757764,0.9937106918238994,0.003125,52,51,52
+source_native,terra_iterative_multihop_retrieval_max,Terra multi-hop retrieval,post_probe_external_retrieval,160,134,130,0.8125,0.75,0.8703703703703703,0.003125,43,41,46
+source_native,event_index_lexical,Event index + lexical,hybrid_indexed_memory,160,92,84,0.525,0.44025157232704404,0.60625,0.434375,40,34,10
+source_native,event_index_multihop_max,Event index + multi-hop,hybrid_indexed_memory,160,83,81,0.50625,0.4240506329113924,0.5859872611464968,0.203125,37,34,10
+source_native,bge_m3_dense,BGE-M3 dense retrieval,post_probe_external_retrieval,160,160,158,0.9875,0.96875,1.0,0.003125,52,52,54
+source_native,llmlingua2_task_agnostic,LLMLingua-2,pre_probe_active_context,160,3,0,0.0,0.0,0.0,0.940625,0,0,0
+source_native,mem0_oss_agent_memory,Mem0 OSS,hybrid_indexed_memory,160,99,34,0.2125,0.14285714285714285,0.28662420382165604,0.5875,13,8,13
+fresh,sliding_window_16k,Sliding window 16K,pre_probe_active_context,160,0,0,0.0,0.0,0.0,1.0,0,0,0
+fresh,terra_rolling_summary,Rolling summary,pre_probe_active_context,160,69,47,0.29375,0.20121951219512196,0.391304347826087,0.578125,21,15,11
+fresh,terra_mission_aware_summary,Mission-aware summary,pre_probe_active_context,160,18,9,0.05625,0.018633540372670808,0.1069182389937107,0.8625,5,3,1
+fresh,acon_terra_rolling,ACON rolling compression,pre_probe_active_context,160,3,1,0.00625,0.0,0.01910828025477707,0.984375,1,0,0
+fresh,rank_bm25_okapi,BM25,post_probe_external_retrieval,160,27,26,0.1625,0.10429447852760736,0.225,0.80625,19,6,1
+fresh,query_independent_structured_causal_state,Structured causal state,pre_probe_active_context,160,73,22,0.1375,0.07741935483870968,0.20625,0.721875,7,9,6
+fresh,lexical_single_shot,Lexical retrieval,post_probe_external_retrieval,160,24,22,0.1375,0.08024691358024691,0.20125786163522014,0.80625,14,7,1
+fresh,terra_single_shot_retrieval,Terra single-query retrieval,post_probe_external_retrieval,160,147,138,0.8625,0.810126582278481,0.9113924050632911,0.03125,47,48,43
+fresh,terra_iterative_multihop_retrieval_max,Terra multi-hop retrieval,post_probe_external_retrieval,160,47,43,0.26875,0.19375,0.34838709677419355,0.0125,17,15,11
+fresh,event_index_lexical,Event index + lexical,hybrid_indexed_memory,160,0,0,0.0,0.0,0.0,1.0,0,0,0
+fresh,event_index_multihop_max,Event index + multi-hop,hybrid_indexed_memory,160,70,22,0.1375,0.08695652173913043,0.19375,0.396875,11,6,5
+fresh,bge_m3_dense,BGE-M3 dense retrieval,post_probe_external_retrieval,160,35,34,0.2125,0.13664596273291926,0.2962962962962963,0.759375,20,12,2
+fresh,llmlingua2_task_agnostic,LLMLingua-2,pre_probe_active_context,160,9,0,0.0,0.0,0.0,0.953125,0,0,0
+fresh,mem0_oss_agent_memory,Mem0 OSS,hybrid_indexed_memory,160,48,5,0.03125,0.006289308176100629,0.05806451612903226,0.828125,1,0,4
