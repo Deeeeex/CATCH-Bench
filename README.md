@@ -2,51 +2,98 @@
 
 **Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents** · AAAI 2027
 
-Jinhao Chen¹, Xinyu Li¹, Qinyi Jiang, Tianyu Wo²
+[Dataset on Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) · [Quick start](#quick-start) · [Full results](results/) · [Adapter guide](ADAPTERS.md) · [Citation](CITATION.cff)
 
-¹ Equal contribution · ² Corresponding author
+Can an agent recover the state that determines its next action when it learns the question only at the end of a long interaction? **CATCH-Compose** tests this with pairs of tool-use trajectories. One event changes between the two variants, altering both the correct state and the action prescribed by a decision rule. This repository provides the evaluation runner, 14 context policies, and the reference scorer.
 
-Can a context policy retain the state needed for a question it has yet to see? CATCH-Compose tests this with pairs of long trajectories. One necessary event changes across the pair. A route earns paired compositional success (PCS) only when it returns the correct state **and** action on both variants.
+## Benchmark design
 
-The two formal splits, **Source-Native** and **Fresh Semantic-Hard**, each contain 160 pairs across eight relation families and 32K, 64K and 128K token horizons. Fresh tests the readout of evidence when the probe's terms have little direct overlap with it. [Published results and replay data](results/)
+| Evaluation split | Counterfactual pairs | Trajectories | Pairs at 32K / 64K / 128K tokens |
+| --- | ---: | ---: | ---: |
+| Source-Native (`source_native`) | 160 | 320 | 53 / 53 / 54 |
+| Fresh Semantic-Hard (`fresh`) | 160 | 320 | 53 / 53 / 54 |
 
-## Run a pair locally
+Both splits are held out for evaluation and cover eight relation families. Fresh introduces aliases, indirect evidence, and distractors that share vocabulary with the probe. The splits draw on disjoint source records, so a score difference across splits reflects both the source material and the construction.
+
+1. **Commit.** Process each trajectory independently before revealing its probe. A pre-probe policy retains a bounded artifact, a post-probe retrieval policy can retain the full history, and a hybrid policy builds an index or memory for later queries.
+2. **Answer.** Reveal the probe, prepare up to 16,384 tokens of context under the policy’s access rules, and ask the executor for the state and action.
+3. **Score.** A pair earns **paired compositional success (PCS)** when the executor returns the correct state and action on both variants. Abstentions, invalid responses, and missing predictions count as failures.
+
+## Reported results
+
+The table covers all five policies with post-probe access to the full history. Each cell reports successful pairs out of 160. On Fresh, retrieval with one generated query solved 138 pairs, compared with 43 for the four-query route and 26 for BM25.
+
+| Post-probe retrieval policy | Source-Native PCS | Fresh Semantic-Hard PCS |
+| --- | ---: | ---: |
+| Lexical retrieval | 149/160 | 22/160 |
+| BM25 | 158/160 | 26/160 |
+| BGE-M3 dense retrieval | 158/160 | 34/160 |
+| Terra single-query retrieval | 155/160 | 138/160 |
+| Terra multi-hop retrieval | 130/160 | 43/160 |
+
+The paper reports runs on frozen research trajectories. The public dataset masks sensitive background text and preserves the probes, required evidence, and gold answers. The complete comparison includes pre-probe and hybrid policies, horizon-specific counts, and cluster-bootstrap intervals. [Full results](results/) · [Machine-readable table](results/formal.csv) · [Dataset release notes](https://huggingface.co/datasets/DexterChan/CATCH#public-and-paper-versions)
+
+## Quick start
 
 From a checkout of this repository, install Python 3.10+ dependencies and cache the benchmark tokenizer. The tokenizer setup requires network access on first use. Set `TIKTOKEN_CACHE_DIR` to a persistent path if the evaluation machine will be offline.
 
 ```sh
 python -m pip install ".[parquet]"
 catch-bench setup-tokenizer
-catch-bench commit --trajectories examples/toy/trajectories.jsonl --out runs/toy/commits.jsonl
-catch-bench prepare --commits runs/toy/commits.jsonl --probes examples/toy/probes.jsonl --out runs/toy/requests.jsonl
-catch-bench answer --requests runs/toy/requests.jsonl --executor examples/toy_executor.py:answer --out runs/toy/predictions.jsonl
-catch-bench score --predictions runs/toy/predictions.jsonl --probes examples/toy/probes.jsonl --gold examples/toy/scoring.jsonl
+catch-bench commit \
+  --trajectories examples/toy/trajectories.jsonl \
+  --out runs/toy/commits.jsonl
+catch-bench prepare \
+  --commits runs/toy/commits.jsonl \
+  --probes examples/toy/probes.jsonl \
+  --out runs/toy/requests.jsonl
+catch-bench answer \
+  --requests runs/toy/requests.jsonl \
+  --executor examples/toy_executor.py:answer \
+  --out runs/toy/predictions.jsonl
+catch-bench score \
+  --predictions runs/toy/predictions.jsonl \
+  --probes examples/toy/probes.jsonl \
+  --gold examples/toy/scoring.jsonl
 ```
 
 The example checks two counterfactual shipping decisions with a small deterministic executor. Expect `pair_success_count = 1`, `pair_count = 1` and `variant_accuracy = 1.0`. It illustrates the interface on a short, hand-written pair. The research results use long source-backed trajectories and a shared language-model executor.
 
-## Run a formal split
+## Evaluate a formal split
 
-Download the [CATCH dataset from Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) and use a local copy. Its card documents the public background-text redactions. Published scores were measured on the original frozen trajectories. Each stage takes its own input file. Use the same split in all stages and score Source-Native and Fresh separately. Commands accept JSONL, gzip-compressed JSONL and Parquet. Prepare both splits' complete trajectories as described in the dataset card.
+Download the Parquet files from the dataset repository, preserving its directory structure, and set `DATA` below to the local dataset root. Each stage reads a separate input so that the policy commits before it sees the probe and the scorer opens the gold answers only after prediction. Run and report the two splits separately. The CLI also accepts JSONL and gzip-compressed JSONL. [Hugging Face dataset and schema](https://huggingface.co/datasets/DexterChan/CATCH)
 
 ```sh
 DATA=/path/to/CATCH-dataset
 SPLIT=source_native     # or fresh
 RUN=runs/$SPLIT
-catch-bench commit --policy lexical_single_shot --trajectories "$DATA/data/trajectories/$SPLIT.parquet" --out "$RUN/commits.jsonl"
-catch-bench prepare --commits "$RUN/commits.jsonl" --probes "$DATA/data/probes/$SPLIT.parquet" --out "$RUN/requests.jsonl"
+catch-bench commit \
+  --policy lexical_single_shot \
+  --trajectories "$DATA/data/trajectories/$SPLIT.parquet" \
+  --out "$RUN/commits.jsonl"
+catch-bench prepare \
+  --commits "$RUN/commits.jsonl" \
+  --probes "$DATA/data/probes/$SPLIT.parquet" \
+  --out "$RUN/requests.jsonl"
 export CATCH_MODEL=your-local-model-id
-catch-bench answer --requests "$RUN/requests.jsonl" --executor examples/local_executor.py:answer --out "$RUN/predictions.jsonl"
-catch-bench score --predictions "$RUN/predictions.jsonl" --probes "$DATA/data/probes/$SPLIT.parquet" --gold "$DATA/data/scoring/$SPLIT.parquet" --output "$RUN/report.json"
+catch-bench answer \
+  --requests "$RUN/requests.jsonl" \
+  --executor examples/local_executor.py:answer \
+  --out "$RUN/predictions.jsonl"
+catch-bench score \
+  --predictions "$RUN/predictions.jsonl" \
+  --probes "$DATA/data/probes/$SPLIT.parquet" \
+  --gold "$DATA/data/scoring/$SPLIT.parquet" \
+  --output "$RUN/report.json"
 ```
 
 The local executor expects a running chat-completions server at `http://127.0.0.1:8080/v1/chat/completions`. Set `CATCH_ENDPOINT` to your server's URL. Allocate context for up to 16,384 artifact tokens plus the full probe, messages and response. To use another model interface, pass `--executor path/to/reader.py:answer`. The function receives a list of system/user messages and returns a raw response string or a decoded output dictionary. Record the executor, model version and resource settings when reporting results.
 
-## Evaluate a context policy
+## Context policies
 
 Use `catch-bench routes` to list the fourteen paper routes. A policy's identifier determines what it can retain and when it receives the probe.
 
-| Envelope | Policy | How it selects context |
+| Probe access | Policy | How it selects context |
 | --- | --- | --- |
 | Pre | `sliding_window_16k` | Keep a suffix of complete events |
 | Pre | `terra_rolling_summary` | Summarize each new checkpoint with the preceding summary |
@@ -69,6 +116,8 @@ Use `catch-bench routes` to list the fourteen paper routes. A policy's identifie
 
 **Package-backed routes.** Installation and model configuration for BM25, ACON, BGE-M3, LLMLingua-2 and Mem0 appear in [the adapter guide](ADAPTERS.md). Their upstream packages and weights have their own licenses. The public runner performs one attempt per step and retains failures in the score. The published runs used the paper's backend and retry protocol. A new executor, the masked public backgrounds and the operational settings can all affect a fresh evaluation.
 
+### Implement a custom policy
+
 For a pre-probe policy, implement a function that sees only ordered public events and checkpoint IDs. Return a nonempty text artifact of at most 16,384 tokens. Run `commit --policy my_policy.py:commit --track pre` and use the same remaining commands. A minimal example follows.
 
 ```python
@@ -90,6 +139,8 @@ The response requires exactly `action`, `decision`, `rationale` and `state`. Use
 
 `catch-bench score` uses every reference pair. Its JSON summary includes PCS (`pair_success_rate`), state-only and action-only pair success, variant accuracy, structural validity, abstention, state-to-action mapping errors and a 95% percentile interval with 10,000 source-cluster bootstrap resamples. `--output report.json` retains pair- and variant-level outcomes for analysis.
 
-## License
+## Citation and licensing
 
-The software is released under the [MIT License](LICENSE). Original benchmark questions are released under CC BY 4.0. Upstream trajectory material is subject to its source terms, documented in the companion dataset card.
+If you use CATCH in research, please cite the AAAI 2027 paper. The repository provides a machine-readable preferred citation. [Citation metadata](CITATION.cff)
+
+The evaluation software is released under the MIT License. The original benchmark questions and annotations are released under CC BY 4.0. The dataset card documents the source and attribution terms for the trajectory backgrounds. [Software license](LICENSE) · [Dataset sources and license](https://huggingface.co/datasets/DexterChan/CATCH#sources-and-license)
