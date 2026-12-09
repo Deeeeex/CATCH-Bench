@@ -27,7 +27,7 @@ The example checks two counterfactual shipping decisions with a small determinis
 
 ## Run a formal split
 
-Use a local copy of the companion CATCH dataset. Its card documents the public background-text redactions. Published scores were measured on the original frozen trajectories. Each stage takes its own input file. Use the same split in all stages and score Source-Native and Fresh separately. Commands accept JSONL, gzip-compressed JSONL and Parquet. Prepare both splits' complete trajectories as described in the dataset card.
+Download the [CATCH dataset from Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) and use a local copy. Its card documents the public background-text redactions. Published scores were measured on the original frozen trajectories. Each stage takes its own input file. Use the same split in all stages and score Source-Native and Fresh separately. Commands accept JSONL, gzip-compressed JSONL and Parquet. Prepare both splits' complete trajectories as described in the dataset card.
 
 ```sh
 DATA=/path/to/CATCH-dataset
