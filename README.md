@@ -2,7 +2,7 @@
 
 **Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents** · AAAI 2027
 
-[Paper (arXiv)](https://arxiv.org/abs/2612.15367) · [PDF](https://arxiv.org/pdf/2612.15367) · [Dataset on Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) · [Quick start](#quick-start) · [Full results](results/) · [Adapter guide](ADAPTERS.md) · [Citation](CITATION.cff)
+[Paper (arXiv)](https://arxiv.org/abs/2612.15367) · [PDF](https://arxiv.org/pdf/2612.15367) · [Dataset on Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) · [Quick start](#quick-start) · [Full results](results/) · [Adapter guide](ADAPTERS.md) · [Citation](#citation)
 
 Can an agent recover the state that determines its next action when it learns the question only at the end of a long interaction? **CATCH-Compose** tests this with pairs of tool-use trajectories. One event changes between the two variants, altering both the correct state and the action prescribed by a decision rule. This repository provides the evaluation runner, 14 context policies, and the reference scorer.
 
@@ -139,8 +139,21 @@ The response requires exactly `action`, `decision`, `rationale` and `state`. Use
 
 `catch-bench score` uses every reference pair. Its JSON summary includes PCS (`pair_success_rate`), state-only and action-only pair success, variant accuracy, structural validity, abstention, state-to-action mapping errors and a 95% percentile interval with 10,000 source-cluster bootstrap resamples. `--output report.json` retains pair- and variant-level outcomes for analysis.
 
-## Citation and licensing
+## Citation
 
-If you use CATCH in research, please cite the AAAI 2027 paper. The repository provides a machine-readable preferred citation. [Citation metadata](CITATION.cff)
+```bibtex
+@inproceedings{chen2027catch,
+  title = {{CATCH}: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents},
+  author = {Chen, Jinhao and Li, Xinyu and Jiang, Qinyi and Wo, Tianyu},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027},
+  eprint = {2612.15367},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.15367}
+}
+```
+
+## License
 
 The evaluation software is released under the MIT License. The original benchmark questions and annotations are released under CC BY 4.0. The dataset card documents the source and attribution terms for the trajectory backgrounds. [Software license](LICENSE) · [Dataset sources and license](https://huggingface.co/datasets/DexterChan/CATCH#sources-and-license)
