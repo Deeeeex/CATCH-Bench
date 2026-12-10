@@ -2,7 +2,7 @@
 
 **Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents** · AAAI 2027
 
-[Dataset on Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) · [Quick start](#quick-start) · [Full results](results/) · [Adapter guide](ADAPTERS.md) · [Citation](CITATION.cff)
+[Paper (arXiv)](https://arxiv.org/abs/2612.15367) · [PDF](https://arxiv.org/pdf/2612.15367) · [Dataset on Hugging Face](https://huggingface.co/datasets/DexterChan/CATCH) · [Quick start](#quick-start) · [Full results](results/) · [Adapter guide](ADAPTERS.md) · [Citation](CITATION.cff)
 
 Can an agent recover the state that determines its next action when it learns the question only at the end of a long interaction? **CATCH-Compose** tests this with pairs of tool-use trajectories. One event changes between the two variants, altering both the correct state and the action prescribed by a decision rule. This repository provides the evaluation runner, 14 context policies, and the reference scorer.
 

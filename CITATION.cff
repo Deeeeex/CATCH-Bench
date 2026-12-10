@@ -17,6 +17,7 @@ preferred-citation:
   type: conference-paper
   title: "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents"
   year: 2027
+  url: "https://arxiv.org/abs/2612.15367"
   collection-title: "AAAI Conference on Artificial Intelligence"
   authors:
     - family-names: Chen
