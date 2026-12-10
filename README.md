@@ -1,4 +1,4 @@
-# CATCH
+# <img src="assets/catch-logo.png" width="48" height="48" align="absmiddle" alt=""> CATCH
 
 **Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents** · AAAI 2027
 
